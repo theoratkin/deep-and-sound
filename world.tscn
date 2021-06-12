@@ -187,17 +187,6 @@ tracks/1/keys = {
 
 [node name="world" type="Node2D"]
 
-[node name="camera" type="Camera2D" parent="."]
-anchor_mode = 0
-current = true
-zoom = Vector2( 0.24, 0.24 )
-
-[node name="background" type="Sprite" parent="camera"]
-modulate = Color( 0.211765, 0.301961, 0.34902, 1 )
-position = Vector2( 124.734, 55.4374 )
-scale = Vector2( 4, 2 )
-texture = ExtResource( 3 )
-
 [node name="tiles" type="TileMap" parent="."]
 tile_set = SubResource( 2 )
 cell_size = Vector2( 8, 8 )
@@ -207,6 +196,19 @@ tile_data = PoolIntArray( 131097, 6, 0, 196633, 6, 0, 262169, 6, 0, 327704, 6, 0
 
 [node name="train" type="Node2D" parent="."]
 position = Vector2( 40, 106.5 )
+
+[node name="camera" type="Camera2D" parent="train"]
+position = Vector2( 23, -35 )
+z_index = -5
+current = true
+zoom = Vector2( 0.24, 0.24 )
+
+[node name="background" type="Sprite" parent="train/camera"]
+visible = false
+modulate = Color( 0.211765, 0.301961, 0.34902, 1 )
+position = Vector2( 124.734, 55.4374 )
+scale = Vector2( 4, 2 )
+texture = ExtResource( 3 )
 
 [node name="draisine" parent="train" instance=ExtResource( 7 )]
 
