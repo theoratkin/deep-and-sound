@@ -103,8 +103,7 @@ current = true
 zoom = Vector2( 0.24, 0.24 )
 
 [node name="background" type="Sprite" parent="train/camera"]
-visible = false
-modulate = Color( 0.211765, 0.301961, 0.34902, 1 )
+modulate = Color( 0.0431373, 0.0431373, 0.0431373, 1 )
 position = Vector2( 124.734, 55.4374 )
 scale = Vector2( 4, 2 )
 texture = ExtResource( 3 )
