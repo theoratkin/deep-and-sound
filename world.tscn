@@ -1,7 +1,7 @@
 [gd_scene load_steps=21 format=2]
 
 [ext_resource path="res://tileset.tres" type="TileSet" id=1]
-[ext_resource path="res://prefab/cart.tscn" type="PackedScene" id=2]
+[ext_resource path="res://script/train.gd" type="Script" id=2]
 [ext_resource path="res://texture/white_square_128x128.png" type="Texture" id=3]
 [ext_resource path="res://texture/player.png" type="Texture" id=4]
 [ext_resource path="res://script/player.gd" type="Script" id=5]
@@ -112,6 +112,7 @@ script = ExtResource( 8 )
 
 [node name="train" type="Node2D" parent="."]
 position = Vector2( 110, 106.5 )
+script = ExtResource( 2 )
 
 [node name="camera" type="Camera2D" parent="train"]
 position = Vector2( 23, -35 )
@@ -125,18 +126,12 @@ position = Vector2( 124.734, 55.4374 )
 scale = Vector2( 4, 2 )
 texture = ExtResource( 3 )
 
-[node name="draisine" parent="train" instance=ExtResource( 7 )]
+[node name="draisine_left" parent="train" instance=ExtResource( 7 )]
 
-[node name="cart" parent="train" instance=ExtResource( 2 )]
+[node name="carts" type="Node2D" parent="train"]
 
-[node name="cart2" parent="train" instance=ExtResource( 2 )]
-position = Vector2( 23, 0 )
-
-[node name="cart3" parent="train" instance=ExtResource( 2 )]
-position = Vector2( 46, 0 )
-
-[node name="draisine2" parent="train" instance=ExtResource( 7 )]
-position = Vector2( 69, 0 )
+[node name="draisine_right" parent="train" instance=ExtResource( 7 )]
+position = Vector2( 100, 0 )
 flip_direction = true
 
 [node name="player" type="KinematicBody2D" parent="."]
