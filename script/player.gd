@@ -65,7 +65,8 @@ func get_input():
 	velocity.x = 0
 	var right = Input.is_action_pressed('right')
 	var left = Input.is_action_pressed('left')
-	var jump = Input.is_action_just_pressed('jump')
+	#var jump = Input.is_action_just_pressed('jump')
+	var jump = false
 	
 	if not is_on_floor() and jump:
 		_jump_buffer = JUMP_BUFFER
@@ -88,7 +89,7 @@ func get_input():
 		flip(true)
 		velocity.x -= run_speed
 	if !right and !left:
-		if is_on_floor():
+		if is_on_floor() and sprite.animation != "mine":
 			sprite.play("idle")
 		blink(true)
 		#flip(false)
@@ -110,6 +111,9 @@ func get_input():
 		else:
 			snap = false
 			draisine.drive(false)
+	
+	if Input.is_action_just_pressed("mine"):
+		sprite.play("mine")
 
 func _physics_process(delta):
 	velocity += get_floor_velocity()
@@ -121,3 +125,8 @@ func _physics_process(delta):
 		velocity = move_and_slide_with_snap(velocity, Vector2(0, 8), Vector2(0, -1))
 	if _jump_buffer > 0:
 		_jump_buffer -= delta
+
+
+func _on_animation_finished():
+	if sprite.animation == "mine":
+		sprite.play("idle")

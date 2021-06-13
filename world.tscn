@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=2]
+[gd_scene load_steps=19 format=2]
 
 [ext_resource path="res://tileset.tres" type="TileSet" id=1]
 [ext_resource path="res://texture/cart.tres" type="Texture" id=2]
@@ -26,6 +26,14 @@ region = Rect2( 16, 32, 16, 32 )
 atlas = ExtResource( 4 )
 region = Rect2( 0, 64, 16, 32 )
 
+[sub_resource type="AtlasTexture" id=10]
+atlas = ExtResource( 4 )
+region = Rect2( 16, 0, 16, 32 )
+
+[sub_resource type="AtlasTexture" id=11]
+atlas = ExtResource( 4 )
+region = Rect2( 32, 0, 16, 32 )
+
 [sub_resource type="SpriteFrames" id=7]
 animations = [ {
 "frames": [ SubResource( 3 ) ],
@@ -41,6 +49,11 @@ animations = [ {
 "frames": [ SubResource( 6 ) ],
 "loop": true,
 "name": "jump",
+"speed": 5.0
+}, {
+"frames": [ SubResource( 10 ), SubResource( 11 ), SubResource( 10 ) ],
+"loop": false,
+"name": "mine",
 "speed": 5.0
 } ]
 
@@ -134,7 +147,7 @@ script = ExtResource( 5 )
 
 [node name="sprite" type="AnimatedSprite" parent="player"]
 frames = SubResource( 7 )
-animation = "idle"
+animation = "mine"
 offset = Vector2( 0.5, -7 )
 
 [node name="shape" type="CollisionShape2D" parent="player"]
@@ -160,3 +173,5 @@ anims/eyelids = SubResource( 9 )
 
 [node name="column_tracker" type="Node2D" parent="."]
 script = ExtResource( 9 )
+
+[connection signal="animation_finished" from="player/sprite" to="player" method="_on_animation_finished"]
