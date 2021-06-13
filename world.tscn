@@ -110,7 +110,7 @@ script = ExtResource( 8 )
 [node name="ore_particle" parent="." instance=ExtResource( 10 )]
 
 [node name="train" type="Node2D" parent="."]
-position = Vector2( 40, 106.5 )
+position = Vector2( 110, 106.5 )
 
 [node name="camera" type="Camera2D" parent="train"]
 position = Vector2( 23, -35 )
@@ -145,7 +145,7 @@ position = Vector2( 69, 0 )
 flip_direction = true
 
 [node name="player" type="KinematicBody2D" parent="."]
-position = Vector2( 95, 103 )
+position = Vector2( 60, 103 )
 script = ExtResource( 5 )
 
 [node name="sprite" type="AnimatedSprite" parent="player"]
