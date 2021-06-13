@@ -24,6 +24,11 @@ var draisine = null
 const JUMP_BUFFER = 0.3
 var _jump_buffer = 0.0
 
+onready var column = get_node("/root/world/column_tracker")
+onready var background = get_node("/root/world/background")
+
+var ore_pos
+
 func _ready():
 	sprite = $sprite
 	eyelids = get_node("eyelids")
@@ -113,7 +118,9 @@ func get_input():
 			draisine.drive(false)
 	
 	if Input.is_action_just_pressed("mine"):
-		sprite.play("mine")
+		if column.ore_pos != null:
+			ore_pos = column.ore_pos
+			sprite.play("mine")
 
 func _physics_process(delta):
 	velocity += get_floor_velocity()
@@ -129,4 +136,17 @@ func _physics_process(delta):
 
 func _on_animation_finished():
 	if sprite.animation == "mine":
+		var colors = {
+			"g" : Color("b37d11"),
+			"r" : Color("971b1b"),
+			"e" : Color("159b23"),
+			"d" : Color("9fdfd5")
+		}
+		var type = background.mine_ore(ore_pos)
+		column.update()
 		sprite.play("idle")
+		var particle = load("res://prefab/ore_particle.tscn").instance()
+		get_node("/root/world").add_child(particle)
+		particle.emitting = true
+		particle.position = ore_pos * 8 + Vector2(4, 4)
+		particle.color = colors[type]

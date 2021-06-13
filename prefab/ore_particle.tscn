@@ -1,0 +1,10 @@
+[gd_scene format=2]
+
+[node name="ore_particle" type="CPUParticles2D"]
+emitting = false
+lifetime = 2.0
+one_shot = true
+explosiveness = 0.9
+emission_shape = 2
+emission_rect_extents = Vector2( 2, 2 )
+radial_accel = 5.0

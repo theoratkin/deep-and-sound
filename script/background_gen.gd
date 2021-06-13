@@ -28,6 +28,19 @@ func generate(length):
 		_build_column(x)
 
 
+func mine_ore(pos):
+	var cell = get_cellv(pos)
+	set_cellv(pos, STONE_IDS[0])
+	if cell in GOLD_IDS:
+		return "g"
+	if cell in RUBY_IDS:
+		return "r"
+	if cell in EMERALD_IDS:
+		return "e"
+	if cell in DIAMOND_IDS:
+		return "d"
+
+
 func _build_column(x):
 	var id: int
 	for y in range(0, rand_range(MIN_HEIGHT, MAX_HEIGHT)):
@@ -43,14 +56,16 @@ func highlight(x, state):
 		cell = get_cell(x, FLOOR_HEIGHT - y)
 		if cell == INVALID_CELL:
 			continue
+		var vec = Vector2(x, FLOOR_HEIGHT - y);
 		if highlight_cell(cell, x, y, GOLD_IDS, state):
-			return
+			return vec
 		if highlight_cell(cell, x, y, RUBY_IDS, state):
-			return
+			return vec
 		if highlight_cell(cell, x, y, EMERALD_IDS, state):
-			return
+			return vec
 		if highlight_cell(cell, x, y, DIAMOND_IDS, state):
-			return
+			return vec
+	return null
 
 func highlight_cell(cell, x, y, type, state):
 		if cell in type:
