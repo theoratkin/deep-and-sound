@@ -154,3 +154,4 @@ func _on_animation_finished():
 		particle.position = ore_pos * 8 + Vector2(4, 4)
 		particle.color = colors[type]
 		particle.lifetime = lifetime[int(ore_pos.y)]
+		particle.restart()
