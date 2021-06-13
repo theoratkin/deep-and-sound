@@ -15,6 +15,7 @@ onready var background = get_node("/root/world/background")
 
 var min_limit = 108
 var max_limit = 10000
+var max_limit_hit = false
 
 
 var moving = false
@@ -84,7 +85,12 @@ func _physics_process(delta):
 		speed = 0
 		return
 	if get_node("draisine_right").global_position.x >= max_limit and direction.x > 0:
+		if not max_limit_hit:
+			max_limit_hit = true
+			get_node("/root/world").on_train_right_limit_hit()
 		position.x = max_limit - train_center * 2 - CART_PX_LENGTH * 1 - 1
 		speed = 0
 		return
+	else:
+		max_limit_hit = false
 	position = position.move_toward(position + direction, delta * speed)

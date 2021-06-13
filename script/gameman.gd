@@ -12,6 +12,7 @@ onready var gui = get_node("gui")
 var title = true
 var restart = false
 var level_end = false
+var not_enough = false
 
 
 var default_player_pos: Vector2
@@ -30,6 +31,9 @@ func _process(_delta):
 		start(title)
 		title = false
 		restart = false
+	if not_enough and Input.is_action_just_pressed("ui_accept"):
+		gui.get_node("not_enough").visible = false
+		not_enough = false
 	if train.position.x + train.train_center >= background.end_x and not level_end:
 		level_end = true
 		on_level_end()
@@ -57,6 +61,11 @@ func on_die():
 	player.get_node("shape").disabled = true
 	gui.get_node("restart").visible = true
 	restart = true
+
+
+func on_train_right_limit_hit():
+	gui.get_node("not_enough").visible = true
+	not_enough = true
 
 
 func on_level_end():
