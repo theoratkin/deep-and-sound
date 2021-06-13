@@ -16,9 +16,9 @@ func _ready():
 #	pass
 
 
-func _on_body_entered(body):
+func _on_body_entered(_body):
 	$animation.play("fade")
 
 
-func _on_body_exited(body):
+func _on_body_exited(_body):
 	$animation.play_backwards("fade")
