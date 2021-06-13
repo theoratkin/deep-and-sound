@@ -1,8 +1,9 @@
-[gd_scene load_steps=6 format=2]
+[gd_scene load_steps=7 format=2]
 
 [ext_resource path="res://texture/cart.tres" type="Texture" id=1]
 [ext_resource path="res://texture/cart_transparent.tres" type="Texture" id=2]
 [ext_resource path="res://script/cart.gd" type="Script" id=3]
+[ext_resource path="res://texture/white_pixel.png" type="Texture" id=4]
 
 [sub_resource type="RectangleShape2D" id=1]
 extents = Vector2( 11.4, 6 )
@@ -26,6 +27,13 @@ tracks/0/keys = {
 [node name="cart" type="Area2D"]
 script = ExtResource( 3 )
 
+[node name="ore" type="Sprite" parent="."]
+position = Vector2( 8, 2.5 )
+rotation = -3.14159
+scale = Vector2( 17, 1e-05 )
+texture = ExtResource( 4 )
+centered = false
+
 [node name="sprite" type="Sprite" parent="."]
 texture = ExtResource( 1 )
 offset = Vector2( 0, -1.5 )
@@ -41,5 +49,9 @@ shape = SubResource( 1 )
 [node name="animation" type="AnimationPlayer" parent="."]
 anims/fade = SubResource( 2 )
 
+[node name="timer" type="Timer" parent="."]
+one_shot = true
+
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]
+[connection signal="timeout" from="timer" to="." method="_on_timer_timeout"]

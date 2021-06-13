@@ -1,19 +1,31 @@
 extends Area2D
 
 
-# Declare member variables here. Examples:
-# var a = 2
-# var b = "text"
+var ore: String = ""
+var filled = 0
+var capacity = 5
 
 
-# Called when the node enters the scene tree for the first time.
 func _ready():
-	pass # Replace with function body.
+	pass
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-#func _process(delta):
-#	pass
+func set_ore(type: String, color: Color):
+	ore = type
+	$ore.modulate = color
+
+
+func deposit(amount: int, wait: float):
+	if filled + amount > capacity:
+		return false
+	filled += amount
+	$timer.wait_time = wait
+	$timer.start()
+	return true
+
+
+func fill(percentage: float):
+	$ore.scale.y = 12 * percentage
 
 
 func _on_body_entered(_body):
@@ -22,3 +34,7 @@ func _on_body_entered(_body):
 
 func _on_body_exited(_body):
 	$animation.play_backwards("fade")
+
+
+func _on_timer_timeout():
+	fill(float(filled) / capacity)

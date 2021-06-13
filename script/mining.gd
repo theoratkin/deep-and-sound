@@ -1,7 +1,7 @@
 extends Node
 
 
-const PARTICLE_COLORS = {
+const ORE_COLORS = {
 	"g" : Color("b37d11"),
 	"r" : Color("971b1b"),
 	"e" : Color("159b23"),
@@ -38,13 +38,18 @@ func end():
 	var type = background.mine_ore(ore_pos)
 	column.update()
 	var cart = train.cart_at(_cell_to_world_pos(ore_pos).x)
-	_emit_paritcle(ore_pos, type, cart != null)
+	if cart == null or (cart.ore != "" and cart.ore != type):
+		_emit_paritcle(ore_pos, type, false)
+		return
+	if cart.ore == "":
+		cart.set_ore(type, ORE_COLORS[type])
+	_emit_paritcle(ore_pos, type, cart.deposit(1, PARTICLE_LIFETIME[int(ore_pos.y)]))
 
 
 func _emit_paritcle(pos, type, collect):
 	particle.emitting = true
 	particle.position = _cell_to_world_pos(pos)
-	particle.color = PARTICLE_COLORS[type]
+	particle.color = ORE_COLORS[type]
 	particle.z_index = 0 if collect else 5
 	particle.lifetime = PARTICLE_LIFETIME[int(pos.y)] if collect else 2
 	particle.restart()
