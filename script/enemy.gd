@@ -24,6 +24,7 @@ func _ready():
 
 
 func ram(from_pos: Vector2):
+	$audio.play()
 	$shape.set_deferred("disabled", true)
 	stop_physics = true
 	var pos = global_position
@@ -56,6 +57,7 @@ func _physics_process(delta):
 	
 	if not player.get_node("shape").disabled and \
 	$shape.shape.collide(transform, player.get_node("shape").shape, player.transform):
+		$audio.play()
 		player.die()
 
 func flip(state):

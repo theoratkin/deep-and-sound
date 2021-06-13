@@ -383,7 +383,7 @@ __meta__ = {
 
 [node name="vbox" type="VBoxContainer" parent="gui/not_enough"]
 margin_right = 752.0
-margin_bottom = 73.0
+margin_bottom = 92.0
 alignment = 1
 
 [node name="label" type="Label" parent="gui/not_enough/vbox"]

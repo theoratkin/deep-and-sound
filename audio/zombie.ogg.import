@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/zombie.ogg-7f19387d9e650f5ebb89bf2be43f8325.oggstr"
+
+[deps]
+
+source_file="res://audio/zombie.ogg"
+dest_files=[ "res://.import/zombie.ogg-7f19387d9e650f5ebb89bf2be43f8325.oggstr" ]
+
+[params]
+
+loop=false
+loop_offset=0
