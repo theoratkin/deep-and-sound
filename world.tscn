@@ -1,7 +1,7 @@
 [gd_scene load_steps=20 format=2]
 
 [ext_resource path="res://tileset.tres" type="TileSet" id=1]
-[ext_resource path="res://texture/cart.tres" type="Texture" id=2]
+[ext_resource path="res://prefab/cart.tscn" type="PackedScene" id=2]
 [ext_resource path="res://texture/white_square_128x128.png" type="Texture" id=3]
 [ext_resource path="res://texture/player.png" type="Texture" id=4]
 [ext_resource path="res://script/player.gd" type="Script" id=5]
@@ -126,19 +126,13 @@ texture = ExtResource( 3 )
 
 [node name="draisine" parent="train" instance=ExtResource( 7 )]
 
-[node name="cart" type="Sprite" parent="train"]
-texture = ExtResource( 2 )
-offset = Vector2( 0, -1.5 )
+[node name="cart" parent="train" instance=ExtResource( 2 )]
 
-[node name="cart2" type="Sprite" parent="train"]
+[node name="cart2" parent="train" instance=ExtResource( 2 )]
 position = Vector2( 23, 0 )
-texture = ExtResource( 2 )
-offset = Vector2( 0, -1.5 )
 
-[node name="cart3" type="Sprite" parent="train"]
+[node name="cart3" parent="train" instance=ExtResource( 2 )]
 position = Vector2( 46, 0 )
-texture = ExtResource( 2 )
-offset = Vector2( 0, -1.5 )
 
 [node name="draisine2" parent="train" instance=ExtResource( 7 )]
 position = Vector2( 69, 0 )
