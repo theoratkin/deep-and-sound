@@ -1,9 +1,12 @@
 extends Area2D
 
 
+const MAX_ORE_SCALE = 12
+
+
 var ore: String = ""
 var filled = 0
-var capacity = 5
+var capacity = 20
 
 
 func _ready():
@@ -25,7 +28,10 @@ func deposit(amount: int, wait: float):
 
 
 func fill(percentage: float):
-	$ore.scale.y = 12 * percentage
+	var scale = int(MAX_ORE_SCALE * percentage)
+	$ore.scale.y = scale
+	if scale == 0:
+		$ore.scale.y = 1
 
 
 func fade(state):
