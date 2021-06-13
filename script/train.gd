@@ -17,7 +17,8 @@ var min_limit = 108
 
 var moving = false
 var speed = 0
-var hit_speed = 15
+var hit_speed = 20
+var max_speed = 50
 var direction = Vector2.RIGHT
 
 var train_center: int
@@ -74,8 +75,11 @@ func _physics_process(delta):
 	else:
 		get_node("draisine_right/area").collision_layer = 0b00000000000000000001
 		get_node("draisine_left/area").collision_layer = 0b00000000000000000001
+	if abs(speed) > max_speed:
+		speed = sign(speed) * max_speed
 	if get_node("draisine_left").global_position.x <= min_limit and direction.x < 0:
 		position.x = min_limit + train_center - CART_PX_LENGTH / 2
 		speed = 0
 		return
+	print(speed)
 	position = position.move_toward(position + direction, delta * speed)
