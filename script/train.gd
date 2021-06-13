@@ -18,5 +18,7 @@ func init(carts: int):
 		get_node("carts").add_child(cart)
 		cart.position.x = CART_PX_LENGTH * i;
 		last = i
-	get_node("draisine_right").position.x = (last + 1) * CART_PX_LENGTH
+	var draisine_right = get_node("draisine_right")
+	draisine_right.position.x = (last + 1) * CART_PX_LENGTH
+	draisine_right.get_node("sprite").frame = 6
 	$camera.position.x = (last) * CART_PX_LENGTH / 2
