@@ -142,11 +142,15 @@ func _on_animation_finished():
 			"e" : Color("159b23"),
 			"d" : Color("9fdfd5")
 		}
+		var lifetime = {
+			2 : 1.3,  3 : 1.2, 4 : 1.15, 5 : 1.1,
+			6 : 1.04, 7 : .95, 8 : .87,  9 : .78, 10 : .68, 11 : .55
+		}
 		var type = background.mine_ore(ore_pos)
 		column.update()
 		sprite.play("idle")
-		var particle = load("res://prefab/ore_particle.tscn").instance()
-		get_node("/root/world").add_child(particle)
+		var particle = get_node("/root/world/ore_particle")
 		particle.emitting = true
 		particle.position = ore_pos * 8 + Vector2(4, 4)
 		particle.color = colors[type]
+		particle.lifetime = lifetime[int(ore_pos.y)]
