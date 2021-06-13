@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/train.ogg-ee98be7b2a58a140d0cd8d11d3358e67.oggstr"
+
+[deps]
+
+source_file="res://audio/train.ogg"
+dest_files=[ "res://.import/train.ogg-ee98be7b2a58a140d0cd8d11d3358e67.oggstr" ]
+
+[params]
+
+loop=true
+loop_offset=0

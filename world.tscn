@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=2]
+[gd_scene load_steps=32 format=2]
 
 [ext_resource path="res://tileset.tres" type="TileSet" id=1]
 [ext_resource path="res://script/train.gd" type="Script" id=2]
@@ -15,6 +15,10 @@
 [ext_resource path="res://script/gameman.gd" type="Script" id=13]
 [ext_resource path="res://gui/theme/default.tres" type="Theme" id=14]
 [ext_resource path="res://texture/barrier.tres" type="Texture" id=15]
+[ext_resource path="res://audio/train.ogg" type="AudioStream" id=16]
+[ext_resource path="res://audio/cart_impact.ogg" type="AudioStream" id=17]
+[ext_resource path="res://audio/crystal.ogg" type="AudioStream" id=18]
+[ext_resource path="res://audio/coins.ogg" type="AudioStream" id=19]
 
 [sub_resource type="RectangleShape2D" id=20]
 extents = Vector2( 4, 20 )
@@ -120,6 +124,14 @@ tracks/0/keys = {
 [node name="world" type="Node2D"]
 script = ExtResource( 13 )
 
+[node name="audio" type="Node2D" parent="."]
+
+[node name="coins" type="AudioStreamPlayer" parent="audio"]
+stream = ExtResource( 19 )
+
+[node name="crystal" type="AudioStreamPlayer" parent="audio"]
+stream = ExtResource( 18 )
+
 [node name="background" type="TileMap" parent="."]
 tile_set = ExtResource( 1 )
 cell_size = Vector2( 8, 8 )
@@ -175,6 +187,14 @@ flip_direction = true
 
 [node name="shape" type="CollisionShape2D" parent="train/carts_area"]
 shape = SubResource( 19 )
+
+[node name="sound" type="AudioStreamPlayer" parent="train"]
+stream = ExtResource( 16 )
+volume_db = -80.0
+autoplay = true
+
+[node name="hit" type="AudioStreamPlayer" parent="train"]
+stream = ExtResource( 17 )
 
 [node name="player" type="KinematicBody2D" parent="." groups=[
 "player",

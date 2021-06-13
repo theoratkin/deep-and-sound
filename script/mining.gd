@@ -49,6 +49,10 @@ func end():
 
 
 func _emit_paritcle(pos, type, collect):
+	if type == "g":
+		get_node("/root/world/audio/coins").play()
+	else:
+		get_node("/root/world/audio/crystal").play()
 	particle.emitting = true
 	particle.position = _cell_to_world_pos(pos)
 	particle.color = ORE_COLORS[type]

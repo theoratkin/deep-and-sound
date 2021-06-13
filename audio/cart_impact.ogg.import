@@ -1,0 +1,15 @@
+[remap]
+
+importer="ogg_vorbis"
+type="AudioStreamOGGVorbis"
+path="res://.import/cart_impact.ogg-b2073f807c3b79a0c9e6b8ebef9f1064.oggstr"
+
+[deps]
+
+source_file="res://audio/cart_impact.ogg"
+dest_files=[ "res://.import/cart_impact.ogg-b2073f807c3b79a0c9e6b8ebef9f1064.oggstr" ]
+
+[params]
+
+loop=false
+loop_offset=0

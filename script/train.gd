@@ -14,6 +14,7 @@ onready var background = get_node("/root/world/background")
 
 
 var min_limit
+var min_limit_hit = false
 var max_limit = 10000
 var max_limit_hit = false
 
@@ -77,6 +78,7 @@ func _on_carts_area_body_exited(body):
 
 
 func _physics_process(delta):
+	$sound.volume_db = linear2db(speed / max_speed)
 	if moving:
 		speed += ACCELERATION_RATE * delta
 	elif speed > 0:
@@ -92,13 +94,20 @@ func _physics_process(delta):
 	if abs(speed) > max_speed:
 		speed = sign(speed) * max_speed
 	if get_node("draisine_left").global_position.x - 17 <= min_limit and direction.x < 0:
+		if not min_limit_hit:
+			min_limit_hit = true
+			$hit.play()
+			return
 		position.x = int(position.x)
 		speed = 0
 		return
+	else:
+		min_limit_hit = false
 	if get_node("draisine_right").global_position.x + 19 >= max_limit and direction.x > 0:
 		if not max_limit_hit:
 			max_limit_hit = true
 			get_node("/root/world").on_train_right_limit_hit()
+			$hit.play()
 		position.x = int(position.x)
 		speed = 0
 		return
