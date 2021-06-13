@@ -24,10 +24,7 @@ var draisine = null
 const JUMP_BUFFER = 0.3
 var _jump_buffer = 0.0
 
-onready var column = get_node("/root/world/column_tracker")
-onready var background = get_node("/root/world/background")
-
-var ore_pos
+onready var mining = get_node("/root/world/mining")
 
 func _ready():
 	sprite = $sprite
@@ -118,9 +115,8 @@ func get_input():
 			draisine.drive(false)
 	
 	if Input.is_action_just_pressed("mine"):
-		if column.ore_pos != null:
-			ore_pos = column.ore_pos
-			sprite.play("mine")
+			if mining.start():
+				sprite.play("mine")
 
 func _physics_process(delta):
 	velocity += get_floor_velocity()
@@ -136,22 +132,5 @@ func _physics_process(delta):
 
 func _on_animation_finished():
 	if sprite.animation == "mine":
-		var colors = {
-			"g" : Color("b37d11"),
-			"r" : Color("971b1b"),
-			"e" : Color("159b23"),
-			"d" : Color("9fdfd5")
-		}
-		var lifetime = {
-			2 : 1.3,  3 : 1.2, 4 : 1.15, 5 : 1.1,
-			6 : 1.04, 7 : .95, 8 : .87,  9 : .78, 10 : .68, 11 : .55
-		}
-		var type = background.mine_ore(ore_pos)
-		column.update()
 		sprite.play("idle")
-		var particle = get_node("/root/world/ore_particle")
-		particle.emitting = true
-		particle.position = ore_pos * 8 + Vector2(4, 4)
-		particle.color = colors[type]
-		particle.lifetime = lifetime[int(ore_pos.y)]
-		particle.restart()
+		mining.end()

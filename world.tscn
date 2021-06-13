@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=2]
+[gd_scene load_steps=21 format=2]
 
 [ext_resource path="res://tileset.tres" type="TileSet" id=1]
 [ext_resource path="res://prefab/cart.tscn" type="PackedScene" id=2]
@@ -10,20 +10,21 @@
 [ext_resource path="res://script/background_gen.gd" type="Script" id=8]
 [ext_resource path="res://script/column_tracker.gd" type="Script" id=9]
 [ext_resource path="res://prefab/ore_particle.tscn" type="PackedScene" id=10]
+[ext_resource path="res://script/mining.gd" type="Script" id=11]
 
-[sub_resource type="AtlasTexture" id=3]
+[sub_resource type="AtlasTexture" id=12]
 atlas = ExtResource( 4 )
 region = Rect2( 0, 0, 16, 32 )
 
-[sub_resource type="AtlasTexture" id=4]
+[sub_resource type="AtlasTexture" id=13]
 atlas = ExtResource( 4 )
 region = Rect2( 0, 32, 16, 32 )
 
-[sub_resource type="AtlasTexture" id=5]
+[sub_resource type="AtlasTexture" id=14]
 atlas = ExtResource( 4 )
 region = Rect2( 16, 32, 16, 32 )
 
-[sub_resource type="AtlasTexture" id=6]
+[sub_resource type="AtlasTexture" id=15]
 atlas = ExtResource( 4 )
 region = Rect2( 0, 64, 16, 32 )
 
@@ -35,19 +36,19 @@ region = Rect2( 16, 0, 16, 32 )
 atlas = ExtResource( 4 )
 region = Rect2( 32, 0, 16, 32 )
 
-[sub_resource type="SpriteFrames" id=7]
+[sub_resource type="SpriteFrames" id=16]
 animations = [ {
-"frames": [ SubResource( 3 ) ],
+"frames": [ SubResource( 12 ) ],
 "loop": true,
 "name": "idle",
 "speed": 5.0
 }, {
-"frames": [ SubResource( 4 ), SubResource( 5 ) ],
+"frames": [ SubResource( 13 ), SubResource( 14 ) ],
 "loop": true,
 "name": "run",
 "speed": 5.0
 }, {
-"frames": [ SubResource( 6 ) ],
+"frames": [ SubResource( 15 ) ],
 "loop": true,
 "name": "jump",
 "speed": 5.0
@@ -58,11 +59,11 @@ animations = [ {
 "speed": 5.0
 } ]
 
-[sub_resource type="CapsuleShape2D" id=8]
+[sub_resource type="CapsuleShape2D" id=17]
 radius = 5.0
 height = 8.0
 
-[sub_resource type="Animation" id=9]
+[sub_resource type="Animation" id=18]
 resource_name = "eyelids"
 length = 2.0
 loop = true
@@ -143,13 +144,13 @@ position = Vector2( 60, 103 )
 script = ExtResource( 5 )
 
 [node name="sprite" type="AnimatedSprite" parent="player"]
-frames = SubResource( 7 )
+frames = SubResource( 16 )
 animation = "mine"
 offset = Vector2( 0.5, -7 )
 
 [node name="shape" type="CollisionShape2D" parent="player"]
 visible = false
-shape = SubResource( 8 )
+shape = SubResource( 17 )
 
 [node name="eyelid" type="Sprite" parent="player"]
 visible = false
@@ -166,9 +167,12 @@ scale = Vector2( 1.01, 1.01 )
 texture = ExtResource( 6 )
 
 [node name="eyelids" type="AnimationPlayer" parent="player"]
-anims/eyelids = SubResource( 9 )
+anims/eyelids = SubResource( 18 )
 
 [node name="column_tracker" type="Node2D" parent="."]
 script = ExtResource( 9 )
+
+[node name="mining" type="Node2D" parent="."]
+script = ExtResource( 11 )
 
 [connection signal="animation_finished" from="player/sprite" to="player" method="_on_animation_finished"]
