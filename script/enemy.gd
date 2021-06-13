@@ -1,6 +1,9 @@
 extends KinematicBody2D
 
 
+const DISPAWN_DISTANCE = 700
+
+
 var speed = 10
 var gravity = 400
 
@@ -40,7 +43,8 @@ func _physics_process(delta):
 		if global_position.y == 160:
 			queue_free()
 		return
-	if global_position.distance_to(player.global_position) > 500:
+	if global_position.distance_to(player.global_position) > DISPAWN_DISTANCE:
+		print("Zombie dispawned due to large distance")
 		queue_free()
 	velocity.x = 0
 	var dir = global_position.direction_to(player.global_position)
