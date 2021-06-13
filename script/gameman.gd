@@ -24,7 +24,7 @@ func _ready():
 	player.can_move = false
 	default_player_pos = player.global_position
 	default_train_pos = train.global_position
-	train.init(4)
+	train.init(1)
 
 
 func _process(_delta):
@@ -53,8 +53,8 @@ func start(first_start = false):
 		background.clear()
 		background.generate(64, 4)
 		enemies.wipe()
-	get_node("wall_left").visible = true
-	get_node("wall_left/shape").disabled = false
+	get_node("wall_right").visible = true
+	get_node("wall_right/shape").disabled = false
 	train.max_limit = background.end_x
 	enemies.start()
 
@@ -74,8 +74,8 @@ func on_train_right_limit_hit():
 
 func on_all_carts_filled():
 	train.max_limit = 100000
-	get_node("wall_left").visible = false
-	get_node("wall_left/shape").disabled = true
+	get_node("wall_right").visible = false
+	get_node("wall_right/shape").disabled = true
 
 
 func on_level_end():
