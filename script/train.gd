@@ -1,5 +1,8 @@
-extends Node
+extends Node2D
 
+
+const ACCELERATION_RATE = 15
+const DECELERATION_RATE = 7
 
 const CART_PX_LENGTH = 23
 const CART_POS_THRESHOLD = 10
@@ -8,6 +11,11 @@ const CART_POS_THRESHOLD = 10
 onready var cart_prefab = load("res://prefab/cart.tscn")
 onready var carts_parent = get_node("carts")
 
+
+var moving = false
+var speed = 0
+var hit_speed = 15
+var direction = Vector2.RIGHT
 
 var train_center = Vector2()
 
@@ -48,3 +56,19 @@ func _on_carts_area_body_entered(body):
 func _on_carts_area_body_exited(body):
 	for i in range(0, carts_parent.get_child_count()):
 		carts_parent.get_child(i).fade(false)
+
+
+func _physics_process(delta):
+	if moving:
+		speed += ACCELERATION_RATE * delta
+	elif speed > 0:
+		speed -= DECELERATION_RATE * delta
+	elif speed < 0:
+		speed = 0
+	if speed > hit_speed:
+		get_node("draisine_right/area").collision_layer = 0b00000000000000000011
+		get_node("draisine_left/area").collision_layer = 0b00000000000000000011
+	else:
+		get_node("draisine_right/area").collision_layer = 0b00000000000000000001
+		get_node("draisine_left/area").collision_layer = 0b00000000000000000001
+	position = position.move_toward(position + direction, delta * speed)
