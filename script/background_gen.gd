@@ -14,7 +14,7 @@ const DIAMOND_IDS = [8, 12, 16]
 
 const END_ID = 18
 
-var ore_rarity = 20
+var ore_rarity = 10
 
 var ore_max_tier = DIAMOND_IDS[0]
 var size
