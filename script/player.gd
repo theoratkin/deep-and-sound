@@ -144,8 +144,7 @@ func _on_animation_finished():
 
 func die():
 	print("Dead")
-	stop_physics = true
-	$shape.disabled = true
+	get_node("/root/world").on_die()
 	tween_position_x = position.x
 	tween_position_y = position.y
 	$sprite.play("jump")

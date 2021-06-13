@@ -17,20 +17,18 @@ const END_ID = 18
 var ore_rarity = 20
 
 var ore_max_tier = DIAMOND_IDS[0]
+var size
 
-
-var end_x: int
+var end_x: int = 100000
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	randomize()
-	var size = 128
-	generate(size)
-	end_x = size * 8
+	pass
 
 
 func generate(length):
+	size = length
 	for x in range(0, length):
 		_build_column(x)
 		_build_stalactites(x)
@@ -38,6 +36,15 @@ func generate(length):
 		if x % 2 == 0:
 			for y in range(0, FLOOR_HEIGHT + 1):
 				set_cell(x, y, END_ID)
+	end_x = size * 8
+
+
+func clear():
+	if size == null:
+		return
+	for x in range(0, size):
+		for y in range(0, FLOOR_HEIGHT + 1):
+			set_cell(x, y, -1)
 
 
 func mine_ore(pos):

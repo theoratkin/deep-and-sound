@@ -6,19 +6,69 @@ onready var player = get_node("player")
 onready var train = get_node("train")
 onready var camera = get_node("train/camera")
 onready var enemies = get_node("enemies")
+onready var gui = get_node("gui")
 
 
+var title = true
+var restart = false
 var level_end = false
 
 
+var default_player_pos: Vector2
+var default_train_pos: Vector2
+
+
 func _ready():
-	enemies.start()
+	background.generate(128)
+	player.can_move = false
+	default_player_pos = player.global_position
+	default_train_pos = train.global_position
 
 
 func _process(_delta):
+	if (title or restart) and Input.is_action_just_pressed("ui_accept"):
+		start(title)
+		title = false
+		restart = false
 	if train.position.x + train.train_center >= background.end_x and not level_end:
 		level_end = true
 		on_level_end()
+
+
+func start(first_start = false):
+	gui.get_node("title").visible = false
+	gui.get_node("restart").visible = false
+	player.can_move = true
+	player.stop_physics = false
+	player.get_node("shape").disabled = false
+	if not first_start:
+		player.get_node("tween").set_active(false)
+		player.global_position = default_player_pos
+		train.global_position = default_train_pos
+		background.clear()
+		background.generate(128)
+		enemies.wipe()
+	enemies.start()
+
+
+func on_die():
+	player.stop_physics = true
+	player.get_node("shape").disabled = true
+	gui.get_node("restart").visible = true
+	restart = true
+
+
+func on_level_end():
+	# Unparenting camera
+	set_camera_parent(self)
+	# Locking player
+	player.can_move = false
+	player.get_node("sprite").play("idle")
+	# Locking train
+	train.moving = true
+	# Stopping monsters
+	enemies.stop()
+	gui.get_node("level_end").visible = true
 
 
 func set_camera_parent(parent):
@@ -26,13 +76,3 @@ func set_camera_parent(parent):
 	camera.get_node("..").remove_child(camera)
 	parent.add_child(camera)
 	camera.global_position = pos
-
-func on_level_end():
-	# Unparenting camera
-	set_camera_parent(self)
-	# Locking player
-	player.can_move = false
-	# Locking train
-	train.moving = true
-	# Stopping monsters
-	enemies.stop()

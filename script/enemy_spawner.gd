@@ -20,10 +20,13 @@ func start():
 	$timer.start()
 
 
-func stop(destroy = true):
+func stop(wipe = true):
 	$timer.stop()
-	if destroy:
-		for i in range(0, $container.get_child_count()):
+	if wipe: wipe()
+
+
+func wipe():
+	for i in range(0, $container.get_child_count()):
 			$container.get_child(i).queue_free()
 
 
