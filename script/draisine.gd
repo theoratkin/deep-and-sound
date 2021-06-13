@@ -6,6 +6,7 @@ export var flip_direction = false
 var train
 var player_inside = false
 var direction = Vector2.RIGHT
+var driving = false
 
 
 # Called when the node enters the scene tree for the first time.
@@ -17,10 +18,13 @@ func _ready():
 
 
 func drive(state):
+	if driving == state:
+		return
 	if state: $sprite.play("default")
 	else: $sprite.stop()
 	train.moving = state
 	train.direction = direction
+	driving = state
 
 
 func _on_area_body_entered(body):
