@@ -14,6 +14,7 @@ const PARTICLE_LIFETIME = {
 }
 
 
+onready var train = get_node("/root/world/train")
 onready var column = get_node("/root/world/column_tracker")
 onready var background = get_node("/root/world/background")
 onready var particle = get_node("/root/world/ore_particle")
@@ -43,5 +44,10 @@ func _emit_paritcle(pos, type):
 	particle.emitting = true
 	particle.position = pos * 8 + Vector2(4, 4)
 	particle.color = PARTICLE_COLORS[type]
-	particle.lifetime = PARTICLE_LIFETIME[int(pos.y)]
+	if train.cart_at(particle.position.x) != null:
+		particle.z_index = 0
+		particle.lifetime = PARTICLE_LIFETIME[int(pos.y)]
+	else:
+		particle.z_index = 5
+		particle.lifetime = 2
 	particle.restart()

@@ -2,9 +2,11 @@ extends Node
 
 
 const CART_PX_LENGTH = 23
+const CART_POS_THRESHOLD = 10
 
 
 onready var cart_prefab = load("res://prefab/cart.tscn")
+onready var carts_parent = get_node("carts")
 
 
 func _ready():
@@ -15,10 +17,18 @@ func init(carts: int):
 	var last
 	for i in range(0, carts):
 		var cart = cart_prefab.instance()
-		get_node("carts").add_child(cart)
+		carts_parent.add_child(cart)
 		cart.position.x = CART_PX_LENGTH * i;
 		last = i
 	var draisine_right = get_node("draisine_right")
 	draisine_right.position.x = (last + 1) * CART_PX_LENGTH
 	draisine_right.get_node("sprite").frame = 6
 	$camera.position.x = (last) * CART_PX_LENGTH / 2
+
+
+func cart_at(x):
+	for i in range(0, carts_parent.get_child_count()):
+		var cart = carts_parent.get_child(i)
+		if abs(cart.global_position.x - x) <= CART_POS_THRESHOLD:
+			return cart
+	return null
