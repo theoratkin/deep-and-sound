@@ -12,12 +12,15 @@ onready var cart_prefab = load("res://prefab/cart.tscn")
 onready var carts_parent = get_node("carts")
 
 
+var min_limit = 108
+
+
 var moving = false
 var speed = 0
 var hit_speed = 15
 var direction = Vector2.RIGHT
 
-var train_center = Vector2()
+var train_center: int
 
 
 func _ready():
@@ -71,4 +74,8 @@ func _physics_process(delta):
 	else:
 		get_node("draisine_right/area").collision_layer = 0b00000000000000000001
 		get_node("draisine_left/area").collision_layer = 0b00000000000000000001
+	if get_node("draisine_left").global_position.x <= min_limit and direction.x < 0:
+		position.x = min_limit + train_center - CART_PX_LENGTH / 2
+		speed = 0
+		return
 	position = position.move_toward(position + direction, delta * speed)

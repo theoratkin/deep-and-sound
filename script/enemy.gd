@@ -46,8 +46,8 @@ func _physics_process(delta):
 	var dir = global_position.direction_to(player.global_position)
 	velocity.x += dir.x * speed
 	flip(dir.x < 0)
-	velocity += get_floor_velocity()
-	velocity.y += gravity * delta
+	#velocity += get_floor_velocity()
+	#velocity.y += gravity * delta
 	velocity = move_and_slide(velocity, Vector2(0, -1))
 	
 	if not player.get_node("shape").disabled and \
