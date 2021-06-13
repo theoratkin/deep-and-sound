@@ -26,7 +26,7 @@ func init(carts: int):
 	$camera.position.x = (last) * CART_PX_LENGTH / 2
 
 
-func cart_at(x):
+func cart_at(x: float):
 	for i in range(0, carts_parent.get_child_count()):
 		var cart = carts_parent.get_child(i)
 		if abs(cart.global_position.x - x) <= CART_POS_THRESHOLD:

@@ -37,17 +37,18 @@ func start():
 func end():
 	var type = background.mine_ore(ore_pos)
 	column.update()
-	_emit_paritcle(ore_pos, type)
+	var cart = train.cart_at(_cell_to_world_pos(ore_pos).x)
+	_emit_paritcle(ore_pos, type, cart != null)
 
 
-func _emit_paritcle(pos, type):
+func _emit_paritcle(pos, type, collect):
 	particle.emitting = true
-	particle.position = pos * 8 + Vector2(4, 4)
+	particle.position = _cell_to_world_pos(pos)
 	particle.color = PARTICLE_COLORS[type]
-	if train.cart_at(particle.position.x) != null:
-		particle.z_index = 0
-		particle.lifetime = PARTICLE_LIFETIME[int(pos.y)]
-	else:
-		particle.z_index = 5
-		particle.lifetime = 2
+	particle.z_index = 0 if collect else 5
+	particle.lifetime = PARTICLE_LIFETIME[int(pos.y)] if collect else 2
 	particle.restart()
+
+
+func _cell_to_world_pos(pos):
+	return pos * 8 + Vector2(4, 4)
