@@ -1,4 +1,4 @@
-[gd_scene load_steps=32 format=2]
+[gd_scene load_steps=33 format=2]
 
 [ext_resource path="res://tileset.tres" type="TileSet" id=1]
 [ext_resource path="res://script/train.gd" type="Script" id=2]
@@ -19,6 +19,7 @@
 [ext_resource path="res://audio/cart_impact.ogg" type="AudioStream" id=17]
 [ext_resource path="res://audio/crystal.ogg" type="AudioStream" id=18]
 [ext_resource path="res://audio/coins.ogg" type="AudioStream" id=19]
+[ext_resource path="res://audio/music.mp3" type="AudioStream" id=20]
 
 [sub_resource type="RectangleShape2D" id=20]
 extents = Vector2( 4, 20 )
@@ -131,6 +132,11 @@ stream = ExtResource( 19 )
 
 [node name="crystal" type="AudioStreamPlayer" parent="audio"]
 stream = ExtResource( 18 )
+
+[node name="music" type="AudioStreamPlayer" parent="audio"]
+stream = ExtResource( 20 )
+volume_db = -20.0
+autoplay = true
 
 [node name="background" type="TileMap" parent="."]
 tile_set = ExtResource( 1 )
