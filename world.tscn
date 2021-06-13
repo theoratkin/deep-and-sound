@@ -437,15 +437,19 @@ __meta__ = {
 }
 
 [node name="Label" type="Label" parent="gui/win"]
-margin_top = 244.0
+margin_top = 197.0
 margin_right = 1024.0
-margin_bottom = 355.0
+margin_bottom = 403.0
 theme = ExtResource( 14 )
 text = "Congratulations! You completed the game.
 
 This game was developed by Theogen Ratkin for GMTK Game Jam 2021.
 
-Thank you for playing. - THE0R"
+Music \"All of Us\" by Eric Skiff
+
+Sound effects by FFeller, inchadney, BristolStories and Breviceps on FreeSound.org
+
+Thank you for playing! - THE0R"
 align = 1
 autowrap = true
 __meta__ = {
