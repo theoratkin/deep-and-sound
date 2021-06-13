@@ -5,11 +5,11 @@ onready var player = get_node("/root/world/player")
 onready var background = get_node("/root/world/background")
 
 
-var previous_player_x
+var previous_player_x: int = -1
 
 
 func _ready():
-	previous_player_x = int(player.position.x / 8)
+	pass
 
 
 func _process(_delta):
