@@ -23,7 +23,9 @@ func init(carts: int):
 	var draisine_right = get_node("draisine_right")
 	draisine_right.position.x = (last + 1) * CART_PX_LENGTH
 	draisine_right.get_node("sprite").frame = 6
-	$camera.position.x = (last) * CART_PX_LENGTH / 2
+	$camera.position.x = last * CART_PX_LENGTH / 2
+	$carts_area.position.x = $camera.position.x
+	$carts_area/shape.scale.x = (last + 1) * CART_PX_LENGTH / 2
 
 
 func cart_at(x: float):
@@ -32,3 +34,13 @@ func cart_at(x: float):
 		if abs(cart.global_position.x - x) <= CART_POS_THRESHOLD:
 			return cart
 	return null
+
+
+func _on_carts_area_body_entered(body):
+	for i in range(0, carts_parent.get_child_count()):
+		carts_parent.get_child(i).fade(true)
+
+
+func _on_carts_area_body_exited(body):
+	for i in range(0, carts_parent.get_child_count()):
+		carts_parent.get_child(i).fade(false)

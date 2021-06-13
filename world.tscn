@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=2]
+[gd_scene load_steps=22 format=2]
 
 [ext_resource path="res://tileset.tres" type="TileSet" id=1]
 [ext_resource path="res://script/train.gd" type="Script" id=2]
@@ -11,6 +11,9 @@
 [ext_resource path="res://script/column_tracker.gd" type="Script" id=9]
 [ext_resource path="res://prefab/ore_particle.tscn" type="PackedScene" id=10]
 [ext_resource path="res://script/mining.gd" type="Script" id=11]
+
+[sub_resource type="RectangleShape2D" id=19]
+extents = Vector2( 1, 5 )
 
 [sub_resource type="AtlasTexture" id=11]
 atlas = ExtResource( 4 )
@@ -134,6 +137,11 @@ texture = ExtResource( 3 )
 position = Vector2( 100, 0 )
 flip_direction = true
 
+[node name="carts_area" type="Area2D" parent="train"]
+
+[node name="shape" type="CollisionShape2D" parent="train/carts_area"]
+shape = SubResource( 19 )
+
 [node name="player" type="KinematicBody2D" parent="."]
 position = Vector2( 60, 103 )
 script = ExtResource( 5 )
@@ -170,4 +178,6 @@ script = ExtResource( 9 )
 [node name="mining" type="Node2D" parent="."]
 script = ExtResource( 11 )
 
+[connection signal="body_entered" from="train/carts_area" to="train" method="_on_carts_area_body_entered"]
+[connection signal="body_exited" from="train/carts_area" to="train" method="_on_carts_area_body_exited"]
 [connection signal="animation_finished" from="player/sprite" to="player" method="_on_animation_finished"]

@@ -28,12 +28,19 @@ func fill(percentage: float):
 	$ore.scale.y = 12 * percentage
 
 
+func fade(state):
+	if state:
+		$animation.play("fade")
+	else:
+		$animation.play_backwards("fade")
+
+
 func _on_body_entered(_body):
-	$animation.play("fade")
+	fade(true)
 
 
 func _on_body_exited(_body):
-	$animation.play_backwards("fade")
+	fade(false)
 
 
 func _on_timer_timeout():
