@@ -10,6 +10,7 @@ const CART_POS_THRESHOLD = 10
 
 onready var cart_prefab = load("res://prefab/cart.tscn")
 onready var carts_parent = get_node("carts")
+onready var background = get_node("/root/world/background")
 
 
 var min_limit = 108
@@ -81,5 +82,4 @@ func _physics_process(delta):
 		position.x = min_limit + train_center - CART_PX_LENGTH / 2
 		speed = 0
 		return
-	print(speed)
 	position = position.move_toward(position + direction, delta * speed)

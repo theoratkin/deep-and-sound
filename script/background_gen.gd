@@ -12,21 +12,32 @@ const RUBY_IDS = [6, 10, 14]
 const EMERALD_IDS = [7, 11, 15]
 const DIAMOND_IDS = [8, 12, 16]
 
+const END_ID = 18
+
 var ore_rarity = 20
 
 var ore_max_tier = DIAMOND_IDS[0]
 
 
+var end_x: int
+
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	randomize()
-	generate(256)
+	var size = 50
+	generate(size)
+	end_x = size * 8
 
 
 func generate(length):
 	for x in range(0, length):
 		_build_column(x)
 		_build_stalactites(x)
+	for x in range(length, length + 48):
+		if x % 2 == 0:
+			for y in range(0, FLOOR_HEIGHT + 1):
+				set_cell(x, y, END_ID)
 
 
 func mine_ore(pos):

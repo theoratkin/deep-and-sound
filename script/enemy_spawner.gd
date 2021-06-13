@@ -16,13 +16,24 @@ func _ready():
 	randomize()
 
 
+func start():
+	$timer.start()
+
+
+func stop(destroy = true):
+	$timer.stop()
+	if destroy:
+		for i in range(0, $container.get_child_count()):
+			$container.get_child(i).queue_free()
+
+
 func spawn():
-	if get_child_count() - 1 == enemies_count:
+	if $container.get_child_count() == enemies_count:
 		return
 	var min_pos = train.global_position.x + train.train_center - rand_range(MIN_DISTANCE, MAX_DISTANCE)
 	var max_pos = train.global_position.x + train.train_center + rand_range(MIN_DISTANCE, MAX_DISTANCE)
 	var zombie = zombie_prefab.instance()
-	add_child(zombie)
+	$container.add_child(zombie)
 	zombie.position.y = 103
 	var left = randi() % 2 == 0
 	zombie.position.x = min_pos if left else max_pos

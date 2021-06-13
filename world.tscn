@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=2]
+[gd_scene load_steps=25 format=2]
 
 [ext_resource path="res://tileset.tres" type="TileSet" id=1]
 [ext_resource path="res://script/train.gd" type="Script" id=2]
@@ -12,6 +12,7 @@
 [ext_resource path="res://prefab/ore_particle.tscn" type="PackedScene" id=10]
 [ext_resource path="res://script/mining.gd" type="Script" id=11]
 [ext_resource path="res://script/enemy_spawner.gd" type="Script" id=12]
+[ext_resource path="res://script/gameman.gd" type="Script" id=13]
 
 [sub_resource type="RectangleShape2D" id=19]
 extents = Vector2( 1, 5 )
@@ -100,6 +101,7 @@ tracks/1/keys = {
 extents = Vector2( 4, 20 )
 
 [node name="world" type="Node2D"]
+script = ExtResource( 13 )
 
 [node name="background" type="TileMap" parent="."]
 tile_set = ExtResource( 1 )
@@ -187,7 +189,8 @@ script = ExtResource( 12 )
 
 [node name="timer" type="Timer" parent="enemies"]
 wait_time = 2.0
-autostart = true
+
+[node name="container" type="Node2D" parent="enemies"]
 
 [node name="column_tracker" type="Node2D" parent="."]
 script = ExtResource( 9 )
