@@ -32,6 +32,8 @@ func _ready():
 
 
 func init(carts: int):
+	for i in range(0, carts_parent.get_child_count()):
+		carts_parent.get_child(i).queue_free();
 	var last
 	for i in range(0, carts):
 		var cart = cart_prefab.instance()

@@ -1,6 +1,34 @@
 extends Node2D
 
 
+const LEVELS = [
+	{
+		length = 128,
+		ore_rarity = 10,
+		ores = 1,
+		carts = 1,
+	},
+	{
+		length = 128,
+		ore_rarity = 10,
+		ores = 2,
+		carts = 2,
+	},
+	{
+		length = 128,
+		ore_rarity = 10,
+		ores = 3,
+		carts = 3,
+	},
+	{
+		length = 128,
+		ore_rarity = 10,
+		ores = 4,
+		carts = 4,
+	}
+]
+
+
 onready var background = get_node("background")
 onready var player = get_node("player")
 onready var train = get_node("train")
@@ -18,13 +46,18 @@ var not_enough = false
 var default_player_pos: Vector2
 var default_train_pos: Vector2
 
+var level_id = 0
+var level
+
 
 func _ready():
-	background.generate(128, 1)
+	level = LEVELS[level_id]
+	background.ore_rarity = level.ore_rarity
+	background.generate(level.length, level.ores)
 	player.can_move = false
 	default_player_pos = player.global_position
 	default_train_pos = train.global_position
-	train.init(1)
+	train.init(level.carts)
 
 
 func _process(_delta):
@@ -35,24 +68,36 @@ func _process(_delta):
 	if not_enough and Input.is_action_just_pressed("ui_accept"):
 		gui.get_node("not_enough").visible = false
 		not_enough = false
+	if level_end and Input.is_action_just_pressed("ui_accept"):
+		gui.get_node("level_end").visible = false
+		level_end = false
+		level_id += 1
+		level = LEVELS[level_id]
+		set_camera_parent(train)
+		start(false)
 	if train.position.x + train.train_center >= background.end_x and not level_end:
 		level_end = true
 		on_level_end()
 
 
 func start(first_start = false):
+	gui.get_node("level/vbox/label").text = "Level " + str(level_id + 1)
+	gui.get_node("level/fade").play("fade")
 	gui.get_node("title").visible = false
 	gui.get_node("restart").visible = false
 	player.can_move = true
 	player.stop_physics = false
 	player.get_node("shape").disabled = false
+	train.moving = false
+	train.speed = 0
 	if not first_start:
 		player.get_node("tween").set_active(false)
 		player.global_position = default_player_pos
 		train.global_position = default_train_pos
 		background.clear()
-		background.generate(64, 4)
+		background.generate(level.length, level.ores)
 		enemies.wipe()
+		train.init(level.carts)
 	get_node("wall_right").visible = true
 	get_node("wall_right/shape").disabled = false
 	train.max_limit = background.end_x
