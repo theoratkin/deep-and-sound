@@ -2,8 +2,8 @@ extends KinematicBody2D
 
 export var flip_direction = false
 
-const ACCELERATION_RATE = 0.2
-const DECELERATION_RATE = 0.1
+const ACCELERATION_RATE = 15
+const DECELERATION_RATE = 7
 
 var train
 var player_inside = false
@@ -20,11 +20,11 @@ func _ready():
 	train = get_node("..")
 
 
-func _process(delta):
+func _physics_process(delta):
 	if moving:
-		speed += ACCELERATION_RATE
+		speed += ACCELERATION_RATE * delta
 	elif speed > 0:
-		speed -= DECELERATION_RATE
+		speed -= DECELERATION_RATE * delta
 	elif speed < 0:
 		speed = 0
 	train.position = train.position.move_toward(train.position + direction, delta * speed)
