@@ -26,6 +26,7 @@ func _ready():
 func generate(length):
 	for x in range(0, length):
 		_build_column(x)
+		_build_stalactites(x)
 
 
 func mine_ore(pos):
@@ -48,6 +49,11 @@ func _build_column(x):
 		if y >= NO_ORE_LAYERS and int(rand_range(0, ore_rarity)) == 0:
 			id = int(rand_range(GOLD_IDS[0], ore_max_tier + 1))
 		set_cell(x, FLOOR_HEIGHT - y, id)
+
+
+func _build_stalactites(x):
+	for y in range(0, rand_range(0, 5)):
+		set_cell(x, y, STONE_IDS[0])
 
 
 func highlight(x, state):
