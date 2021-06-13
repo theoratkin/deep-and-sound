@@ -2,21 +2,58 @@ extends TileMap
 
 
 const FLOOR_HEIGHT = 13
+const MIN_HEIGHT = 3
+const MAX_HEIGHT = 10
+const NO_ORE_LAYERS = 2
+
+const STONE_IDS = [3, 4]
+const GOLD_IDS = [5, 9, 13]
+const RUBY_IDS = [6, 10, 14]
+const EMERALD_IDS = [7, 11, 15]
+const DIAMOND_IDS = [8, 12, 16]
 
 var ore_rarity = 20
+
+var ore_max_tier = DIAMOND_IDS[0]
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	randomize()
-	for x in range(0, 255):
-		build_column(x)
+	generate(256)
 
 
-func build_column(x):
+func generate(length):
+	for x in range(0, length):
+		_build_column(x)
+
+
+func _build_column(x):
 	var id: int
-	for y in range(0, rand_range(3, 13)):
-		id = 6
-		if y >= 2 and int(rand_range(0, ore_rarity)) == 0:
-			id = rand_range(3, 6)
+	for y in range(0, rand_range(MIN_HEIGHT, MAX_HEIGHT)):
+		id = STONE_IDS[0]
+		if y >= NO_ORE_LAYERS and int(rand_range(0, ore_rarity)) == 0:
+			id = int(rand_range(GOLD_IDS[0], ore_max_tier + 1))
 		set_cell(x, FLOOR_HEIGHT - y, id)
+
+
+func highlight(x, state):
+	var cell
+	for y in range(0, MAX_HEIGHT):
+		cell = get_cell(x, FLOOR_HEIGHT - y)
+		if cell == INVALID_CELL:
+			continue
+		if highlight_cell(cell, x, y, GOLD_IDS, state):
+			return
+		if highlight_cell(cell, x, y, RUBY_IDS, state):
+			return
+		if highlight_cell(cell, x, y, EMERALD_IDS, state):
+			return
+		if highlight_cell(cell, x, y, DIAMOND_IDS, state):
+			return
+
+func highlight_cell(cell, x, y, type, state):
+		if cell in type:
+			set_cell(x, FLOOR_HEIGHT - y, type[1 if state else 0])
+			return true
+		return false

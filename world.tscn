@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=2]
+[gd_scene load_steps=17 format=2]
 
 [ext_resource path="res://tileset.tres" type="TileSet" id=1]
 [ext_resource path="res://texture/cart.tres" type="Texture" id=2]
@@ -8,6 +8,7 @@
 [ext_resource path="res://texture/white_pixel.png" type="Texture" id=6]
 [ext_resource path="res://prefab/draisine.tscn" type="PackedScene" id=7]
 [ext_resource path="res://script/background_gen.gd" type="Script" id=8]
+[ext_resource path="res://script/column_tracker.gd" type="Script" id=9]
 
 [sub_resource type="AtlasTexture" id=3]
 atlas = ExtResource( 4 )
@@ -157,3 +158,6 @@ texture = ExtResource( 6 )
 
 [node name="eyelids" type="AnimationPlayer" parent="player"]
 anims/eyelids = SubResource( 9 )
+
+[node name="column_tracker" type="Node2D" parent="."]
+script = ExtResource( 9 )
