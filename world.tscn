@@ -377,6 +377,57 @@ All carts must be full.
 Press <Space> to continue"
 align = 1
 
+[node name="win" type="MarginContainer" parent="gui"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="TextureRect" type="TextureRect" parent="gui/win"]
+modulate = Color( 0, 0, 0, 1 )
+margin_right = 1024.0
+margin_bottom = 600.0
+texture = ExtResource( 3 )
+expand = true
+
+[node name="RichTextLabel" type="RichTextLabel" parent="gui/win"]
+visible = false
+margin_right = 1024.0
+margin_bottom = 600.0
+theme = ExtResource( 14 )
+bbcode_enabled = true
+bbcode_text = "[center]Congratulations! You completed the game.
+
+This game was developed for GMTK Game Jam 2021 by Theogen Ratkin.
+
+Thank you for playing. - THE0R[/center]"
+text = "Congratulations! You completed the game.
+
+This game was developed for GMTK Game Jam 2021 by Theogen Ratkin.
+
+Thank you for playing. - THE0R"
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="Label" type="Label" parent="gui/win"]
+margin_top = 244.0
+margin_right = 1024.0
+margin_bottom = 355.0
+theme = ExtResource( 14 )
+text = "Congratulations! You completed the game.
+
+This game was developed by Theogen Ratkin for GMTK Game Jam 2021.
+
+Thank you for playing. - THE0R"
+align = 1
+autowrap = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
 [connection signal="body_entered" from="train/carts_area" to="train" method="_on_carts_area_body_entered"]
 [connection signal="body_exited" from="train/carts_area" to="train" method="_on_carts_area_body_exited"]
 [connection signal="animation_finished" from="player/sprite" to="player" method="_on_animation_finished"]

@@ -72,9 +72,12 @@ func _process(_delta):
 		gui.get_node("level_end").visible = false
 		level_end = false
 		level_id += 1
-		level = LEVELS[level_id]
-		set_camera_parent(train)
-		start(false)
+		if level_id < LEVELS.size():
+			level = LEVELS[level_id]
+			set_camera_parent(train)
+			start(false)
+		else:
+			gui.get_node("win").visible = true
 	if train.position.x + train.train_center >= background.end_x and not level_end:
 		level_end = true
 		on_level_end()
