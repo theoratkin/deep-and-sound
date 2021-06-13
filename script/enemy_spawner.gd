@@ -1,11 +1,12 @@
 extends Node2D
 
 
-const MIN_DISTANCE = 300
-const MAX_DISTANCE = 400
+const MIN_DISTANCE = 200
+const MAX_DISTANCE = 500
 
 
 var enemies_count = 5
+var enemies_timer = 2
 
 
 onready var camera = get_node("/root/world/train/camera")
@@ -17,6 +18,7 @@ func _ready():
 
 
 func start():
+	$timer.wait_time = enemies_timer
 	$timer.start()
 
 

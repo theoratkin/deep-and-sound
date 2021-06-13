@@ -3,28 +3,36 @@ extends Node2D
 
 const LEVELS = [
 	{
-		length = 128,
+		length = 96,
 		ore_rarity = 10,
 		ores = 1,
 		carts = 1,
+		enemy_count = 5,
+		enemy_timer = 3,
 	},
 	{
 		length = 128,
 		ore_rarity = 10,
 		ores = 2,
 		carts = 2,
+		enemy_count = 5,
+		enemy_timer = 2,
 	},
 	{
-		length = 128,
+		length = 196,
 		ore_rarity = 10,
 		ores = 3,
 		carts = 3,
+		enemy_count = 7,
+		enemy_timer = 2,
 	},
 	{
-		length = 128,
+		length = 256,
 		ore_rarity = 10,
 		ores = 4,
 		carts = 4,
+		enemy_count = 10,
+		enemy_timer = 1.5,
 	}
 ]
 
@@ -104,6 +112,8 @@ func start(first_start = false):
 	get_node("wall_right").visible = true
 	get_node("wall_right/shape").disabled = false
 	train.max_limit = background.end_x
+	enemies.enemies_count = level.enemy_count
+	enemies.enemies_timer = level.enemy_timer
 	enemies.start()
 
 
