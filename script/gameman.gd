@@ -60,6 +60,7 @@ func on_die():
 	player.stop_physics = true
 	player.get_node("shape").disabled = true
 	gui.get_node("restart").visible = true
+	gui.get_node("not_enough").visible = false
 	restart = true
 
 
