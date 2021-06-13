@@ -219,8 +219,14 @@ shape = SubResource( 20 )
 
 [node name="gui" type="CanvasLayer" parent="."]
 
-[node name="title" type="MarginContainer" parent="gui"]
+[node name="hud" type="MarginContainer" parent="gui"]
 visible = false
+anchor_right = 1.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="title" type="MarginContainer" parent="gui"]
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
@@ -327,6 +333,7 @@ margin_bottom = 73.0
 theme = ExtResource( 14 )
 text = "Stop right there!
 You didn't fulfill your quota yet!
+All carts must be full.
 
 Press <Space> to continue"
 align = 1

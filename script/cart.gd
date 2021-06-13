@@ -1,12 +1,12 @@
 extends Area2D
 
 
-const MAX_ORE_SCALE = 12
+const MAX_ORE_SCALE = 10
 
 
 var ore: String = ""
 var filled = 0
-var capacity = 20
+var capacity = 5
 
 
 func _ready():
