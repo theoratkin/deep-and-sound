@@ -21,6 +21,7 @@ func _ready():
 
 
 func ram(from_pos: Vector2):
+	$shape.set_deferred("disabled", true)
 	stop_physics = true
 	var pos = global_position
 	var dir = from_pos.direction_to(global_position)
@@ -36,7 +37,11 @@ func ram(from_pos: Vector2):
 func _physics_process(delta):
 	if stop_physics:
 		global_position = Vector2(x, y)
+		if global_position.y == 160:
+			queue_free()
 		return
+	if global_position.distance_to(player.global_position) > 500:
+		queue_free()
 	velocity.x = 0
 	var dir = global_position.direction_to(player.global_position)
 	velocity.x += dir.x * speed

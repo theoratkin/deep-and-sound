@@ -9,6 +9,9 @@ onready var cart_prefab = load("res://prefab/cart.tscn")
 onready var carts_parent = get_node("carts")
 
 
+var train_center = Vector2()
+
+
 func _ready():
 	init(4)
 
@@ -23,7 +26,8 @@ func init(carts: int):
 	var draisine_right = get_node("draisine_right")
 	draisine_right.position.x = (last + 1) * CART_PX_LENGTH
 	draisine_right.get_node("sprite").frame = 6
-	$camera.position.x = last * CART_PX_LENGTH / 2
+	train_center = last * CART_PX_LENGTH / 2
+	$camera.position.x = train_center
 	$carts_area.position.x = $camera.position.x
 	$carts_area/shape.scale.x = (last + 1) * CART_PX_LENGTH / 2
 

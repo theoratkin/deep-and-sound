@@ -11,7 +11,7 @@
 [ext_resource path="res://script/column_tracker.gd" type="Script" id=9]
 [ext_resource path="res://prefab/ore_particle.tscn" type="PackedScene" id=10]
 [ext_resource path="res://script/mining.gd" type="Script" id=11]
-[ext_resource path="res://prefab/zombie.tscn" type="PackedScene" id=12]
+[ext_resource path="res://script/enemy_spawner.gd" type="Script" id=12]
 
 [sub_resource type="RectangleShape2D" id=19]
 extents = Vector2( 1, 5 )
@@ -180,15 +180,20 @@ anims/eyelids = SubResource( 18 )
 [node name="tween" type="Tween" parent="player"]
 playback_process_mode = 0
 
+[node name="enemies" type="Node2D" parent="."]
+script = ExtResource( 12 )
+
+[node name="timer" type="Timer" parent="enemies"]
+wait_time = 2.0
+autostart = true
+
 [node name="column_tracker" type="Node2D" parent="."]
 script = ExtResource( 9 )
 
 [node name="mining" type="Node2D" parent="."]
 script = ExtResource( 11 )
 
-[node name="zombie" parent="." instance=ExtResource( 12 )]
-position = Vector2( 147.07, 102.752 )
-
 [connection signal="body_entered" from="train/carts_area" to="train" method="_on_carts_area_body_entered"]
 [connection signal="body_exited" from="train/carts_area" to="train" method="_on_carts_area_body_exited"]
 [connection signal="animation_finished" from="player/sprite" to="player" method="_on_animation_finished"]
+[connection signal="timeout" from="enemies/timer" to="enemies" method="_on_timer_timeout"]
