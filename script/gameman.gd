@@ -21,12 +21,15 @@ func _process(_delta):
 		on_level_end()
 
 
+func set_camera_parent(parent):
+	var pos = camera.global_position
+	camera.get_node("..").remove_child(camera)
+	parent.add_child(camera)
+	camera.global_position = pos
+
 func on_level_end():
 	# Unparenting camera
-	var pos = camera.global_position
-	train.remove_child(camera)
-	add_child(camera)
-	camera.global_position = pos
+	set_camera_parent(self)
 	# Locking player
 	player.can_move = false
 	# Locking train

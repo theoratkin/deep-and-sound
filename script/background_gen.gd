@@ -25,7 +25,7 @@ var end_x: int
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	randomize()
-	var size = 50
+	var size = 128
 	generate(size)
 	end_x = size * 8
 
