@@ -3,6 +3,7 @@ extends KinematicBody2D
 signal on_jump
 
 var can_move = true
+var stop_physics = false
 
 var snap = false
 
@@ -11,6 +12,8 @@ var jump_speed = -140
 var gravity = 400
 
 var velocity = Vector2()
+var tween_position_x
+var tween_position_y
 
 var startx
 
@@ -62,7 +65,7 @@ func get_input():
 		velocity.x = 0
 		#sprite.play(idle_name)
 		blink(true)
-		align_position_to_pixels()
+		#align_position_to_pixels()
 		return
 	velocity.x = 0
 	var right = Input.is_action_pressed('right')
@@ -119,6 +122,9 @@ func get_input():
 				sprite.play("mine")
 
 func _physics_process(delta):
+	if stop_physics:
+		position = Vector2(tween_position_x, tween_position_y)
+		return
 	velocity += get_floor_velocity()
 	velocity.y += gravity * delta
 	get_input()
@@ -134,3 +140,15 @@ func _on_animation_finished():
 	if sprite.animation == "mine":
 		sprite.play("idle")
 		mining.end()
+
+
+func die():
+	print("Dead")
+	stop_physics = true
+	$shape.disabled = true
+	tween_position_x = position.x
+	tween_position_y = position.y
+	$sprite.play("jump")
+	$tween.interpolate_property(self, "tween_position_y", position.y, position.y - 10, 0.1, Tween.TRANS_LINEAR, Tween.EASE_OUT)
+	$tween.interpolate_property(self, "tween_position_y", position.y - 10, 160, 0.5, Tween.TRANS_QUAD, Tween.EASE_IN, 0.1)
+	$tween.set_active(true)

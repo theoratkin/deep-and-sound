@@ -1,0 +1,53 @@
+extends KinematicBody2D
+
+
+var speed = 10
+var gravity = 400
+
+
+var velocity: Vector2
+
+var stop_physics = false
+
+var x = 0
+var y = 0
+
+
+onready var player = get_node("/root/world/player")
+
+
+func _ready():
+	pass
+
+
+func ram(from_pos: Vector2):
+	stop_physics = true
+	var pos = global_position
+	var dir = from_pos.direction_to(global_position)
+	y = pos.y
+	$tween.interpolate_property(self, "x", pos.x, pos.x + dir.x * 100, 0.7, Tween.TRANS_LINEAR, Tween.EASE_IN)
+	$tween.interpolate_property(self, "y", pos.y, 80, 0.5, Tween.TRANS_QUAD, Tween.EASE_OUT)
+	$tween.interpolate_property(self, "y", 90, 160, 0.5, Tween.TRANS_QUAD, Tween.EASE_IN, 0.1)
+	$tween.interpolate_property(self, "rotation_degrees", 0, 360, 0.5, Tween.TRANS_LINEAR, Tween.EASE_IN)
+	$tween.set_active(true)
+	$sprite.play("fly")
+
+
+func _physics_process(delta):
+	if stop_physics:
+		global_position = Vector2(x, y)
+		return
+	velocity.x = 0
+	var dir = global_position.direction_to(player.global_position)
+	velocity.x += dir.x * speed
+	flip(dir.x < 0)
+	velocity += get_floor_velocity()
+	velocity.y += gravity * delta
+	velocity = move_and_slide(velocity, Vector2(0, -1))
+	
+	if not player.get_node("shape").disabled and \
+	$shape.shape.collide(transform, player.get_node("shape").shape, player.transform):
+		player.die()
+
+func flip(state):
+	transform.x = Vector2(-1 if state else 1, 0)

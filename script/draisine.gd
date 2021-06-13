@@ -11,6 +11,7 @@ var moving = false
 var direction = Vector2.RIGHT
 
 var speed = 0
+var hit_speed = 15
 
 
 # Called when the node enters the scene tree for the first time.
@@ -27,6 +28,10 @@ func _physics_process(delta):
 		speed -= DECELERATION_RATE * delta
 	elif speed < 0:
 		speed = 0
+	if speed > hit_speed:
+		$area.collision_layer = 0b00000000000000000011
+	else:
+		$area.collision_layer = 0b00000000000000000001
 	train.position = train.position.move_toward(train.position + direction, delta * speed)
 
 
@@ -37,11 +42,15 @@ func drive(state):
 
 
 func _on_area_body_entered(body):
-	player_inside = true
-	body.draisine = self
+	if body.is_in_group("player"):
+		player_inside = true
+		body.draisine = self
+	if body.is_in_group("enemy"):
+		body.ram(global_position)
 
 
 func _on_area_body_exited(body):
-	player_inside = false
-	body.draisine = null
-	drive(false)
+	if body.is_in_group("player"):
+		player_inside = false
+		body.draisine = null
+		drive(false)
