@@ -1,7 +1,8 @@
 extends Node2D
 
 
-const MIN_DISTANCE_FROM_CENTER = 400
+const MIN_DISTANCE = 300
+const MAX_DISTANCE = 400
 
 
 var enemies_count = 5
@@ -18,8 +19,8 @@ func _ready():
 func spawn():
 	if get_child_count() - 1 == enemies_count:
 		return
-	var min_pos = train.global_position.x + train.train_center - MIN_DISTANCE_FROM_CENTER
-	var max_pos = train.global_position.x + train.train_center + MIN_DISTANCE_FROM_CENTER
+	var min_pos = train.global_position.x + train.train_center - rand_range(MIN_DISTANCE, MAX_DISTANCE)
+	var max_pos = train.global_position.x + train.train_center + rand_range(MIN_DISTANCE, MAX_DISTANCE)
 	var zombie = zombie_prefab.instance()
 	add_child(zombie)
 	zombie.position.y = 103
