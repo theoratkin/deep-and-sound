@@ -27,10 +27,10 @@ func _ready():
 	pass
 
 
-func generate(length):
+func generate(length, ores):
 	size = length
 	for x in range(0, length):
-		_build_column(x)
+		_build_column(x, ores)
 		_build_stalactites(x)
 	for x in range(length, length + 48):
 		if x % 2 == 0:
@@ -61,12 +61,12 @@ func mine_ore(pos):
 		return "d"
 
 
-func _build_column(x):
+func _build_column(x, ores):
 	var id: int
 	for y in range(0, rand_range(MIN_HEIGHT, MAX_HEIGHT)):
 		id = STONE_IDS[0]
 		if y >= NO_ORE_LAYERS and int(rand_range(0, ore_rarity)) == 0:
-			id = int(rand_range(GOLD_IDS[0], ore_max_tier + 1))
+			id = int(rand_range(GOLD_IDS[0], GOLD_IDS[0] + ores))
 		set_cell(x, FLOOR_HEIGHT - y, id)
 
 
