@@ -37,6 +37,7 @@ func generate(length):
 			for y in range(0, FLOOR_HEIGHT + 1):
 				set_cell(x, y, END_ID)
 	end_x = size * 8
+	get_node("/root/world/wall_right").position.x = end_x - 4
 
 
 func clear():

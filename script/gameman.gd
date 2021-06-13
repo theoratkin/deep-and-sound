@@ -46,8 +46,9 @@ func start(first_start = false):
 		player.global_position = default_player_pos
 		train.global_position = default_train_pos
 		background.clear()
-		background.generate(128)
+		background.generate(64)
 		enemies.wipe()
+	train.max_limit = background.end_x - 19
 	enemies.start()
 
 
