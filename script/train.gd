@@ -13,7 +13,7 @@ onready var carts_parent = get_node("carts")
 onready var background = get_node("/root/world/background")
 
 
-var min_limit = 108
+var min_limit
 var max_limit = 10000
 var max_limit_hit = false
 
@@ -28,7 +28,7 @@ var train_center: int
 
 
 func _ready():
-	init(4)
+	pass
 
 
 func init(carts: int):
@@ -45,6 +45,7 @@ func init(carts: int):
 	$camera.position.x = train_center
 	$carts_area.position.x = $camera.position.x
 	$carts_area/shape.scale.x = (last + 1) * CART_PX_LENGTH / 2
+	min_limit = get_node("/root/world/wall_left").position.x
 
 
 func cart_at(x: float):
@@ -53,6 +54,14 @@ func cart_at(x: float):
 		if abs(cart.global_position.x - x) <= CART_POS_THRESHOLD:
 			return cart
 	return null
+
+
+func filled():
+	for i in range(0, carts_parent.get_child_count()):
+		var cart = carts_parent.get_child(i)
+		if cart.filled != cart.capacity:
+			return false
+	return true
 
 
 func _on_carts_area_body_entered(body):
@@ -80,15 +89,15 @@ func _physics_process(delta):
 		get_node("draisine_left/area").collision_layer = 0b00000000000000000001
 	if abs(speed) > max_speed:
 		speed = sign(speed) * max_speed
-	if get_node("draisine_left").global_position.x <= min_limit and direction.x < 0:
-		position.x = min_limit + train_center - CART_PX_LENGTH / 2
+	if get_node("draisine_left").global_position.x - 17 <= min_limit and direction.x < 0:
+		position.x = int(position.x)
 		speed = 0
 		return
-	if get_node("draisine_right").global_position.x >= max_limit and direction.x > 0:
+	if get_node("draisine_right").global_position.x + 19 >= max_limit and direction.x > 0:
 		if not max_limit_hit:
 			max_limit_hit = true
 			get_node("/root/world").on_train_right_limit_hit()
-		position.x = max_limit - train_center * 2 - CART_PX_LENGTH * 1 - 1
+		position.x = int(position.x)
 		speed = 0
 		return
 	else:

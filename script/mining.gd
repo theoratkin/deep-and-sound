@@ -44,6 +44,8 @@ func end():
 	if cart.ore == "":
 		cart.set_ore(type, ORE_COLORS[type])
 	_emit_paritcle(ore_pos, type, cart.deposit(1, PARTICLE_LIFETIME[int(ore_pos.y)]))
+	if train.filled():
+		get_node("/root/world").on_all_carts_filled()
 
 
 func _emit_paritcle(pos, type, collect):
