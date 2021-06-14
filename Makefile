@@ -28,7 +28,7 @@ define publish
 endef
 
 define publish_mac
-	$(butler) $(builddir)/$(subst publish-,,$@)/$(name).zip $(butler_target):$(subst publish-,,$@)
+	$(butler) $(builddir)/$(subst publish-,,$@)/$(name) $(butler_target):$(subst publish-,,$@)
 endef
 
 publish-web:
