@@ -21,64 +21,64 @@
 [ext_resource path="res://audio/coins.ogg" type="AudioStream" id=19]
 [ext_resource path="res://audio/music.mp3" type="AudioStream" id=20]
 
-[sub_resource type="RectangleShape2D" id=20]
+[sub_resource type="RectangleShape2D" id=1]
 extents = Vector2( 4, 20 )
 
-[sub_resource type="RectangleShape2D" id=19]
+[sub_resource type="RectangleShape2D" id=2]
 extents = Vector2( 1, 5 )
 
-[sub_resource type="AtlasTexture" id=11]
+[sub_resource type="AtlasTexture" id=3]
 atlas = ExtResource( 4 )
 region = Rect2( 0, 0, 16, 32 )
 
-[sub_resource type="AtlasTexture" id=12]
+[sub_resource type="AtlasTexture" id=4]
 atlas = ExtResource( 4 )
 region = Rect2( 0, 32, 16, 32 )
 
-[sub_resource type="AtlasTexture" id=13]
+[sub_resource type="AtlasTexture" id=5]
 atlas = ExtResource( 4 )
 region = Rect2( 16, 32, 16, 32 )
 
-[sub_resource type="AtlasTexture" id=10]
+[sub_resource type="AtlasTexture" id=6]
 atlas = ExtResource( 4 )
 region = Rect2( 16, 0, 16, 32 )
 
-[sub_resource type="AtlasTexture" id=14]
+[sub_resource type="AtlasTexture" id=7]
 atlas = ExtResource( 4 )
 region = Rect2( 32, 0, 16, 32 )
 
-[sub_resource type="AtlasTexture" id=15]
+[sub_resource type="AtlasTexture" id=8]
 atlas = ExtResource( 4 )
 region = Rect2( 0, 64, 16, 32 )
 
-[sub_resource type="SpriteFrames" id=16]
+[sub_resource type="SpriteFrames" id=9]
 animations = [ {
-"frames": [ SubResource( 11 ) ],
+"frames": [ SubResource( 3 ) ],
 "loop": true,
 "name": "idle",
 "speed": 5.0
 }, {
-"frames": [ SubResource( 12 ), SubResource( 13 ) ],
+"frames": [ SubResource( 4 ), SubResource( 5 ) ],
 "loop": true,
 "name": "run",
 "speed": 5.0
 }, {
-"frames": [ SubResource( 10 ), SubResource( 14 ) ],
+"frames": [ SubResource( 6 ), SubResource( 7 ) ],
 "loop": false,
 "name": "mine",
 "speed": 5.0
 }, {
-"frames": [ SubResource( 15 ) ],
+"frames": [ SubResource( 8 ) ],
 "loop": true,
 "name": "jump",
 "speed": 5.0
 } ]
 
-[sub_resource type="CapsuleShape2D" id=17]
+[sub_resource type="CapsuleShape2D" id=10]
 radius = 5.0
 height = 8.0
 
-[sub_resource type="Animation" id=18]
+[sub_resource type="Animation" id=11]
 resource_name = "eyelids"
 length = 2.0
 loop = true
@@ -107,7 +107,7 @@ tracks/1/keys = {
 "values": [ false, true, false ]
 }
 
-[sub_resource type="Animation" id=21]
+[sub_resource type="Animation" id=12]
 resource_name = "fade"
 tracks/0/type = "value"
 tracks/0/path = NodePath("vbox/label:modulate")
@@ -154,7 +154,7 @@ scale = Vector2( -1, 1 )
 texture = ExtResource( 15 )
 
 [node name="shape" type="CollisionShape2D" parent="wall_right"]
-shape = SubResource( 20 )
+shape = SubResource( 1 )
 
 [node name="ground" type="TileMap" parent="."]
 tile_set = ExtResource( 1 )
@@ -192,7 +192,7 @@ flip_direction = true
 [node name="carts_area" type="Area2D" parent="train"]
 
 [node name="shape" type="CollisionShape2D" parent="train/carts_area"]
-shape = SubResource( 19 )
+shape = SubResource( 2 )
 
 [node name="sound" type="AudioStreamPlayer" parent="train"]
 stream = ExtResource( 16 )
@@ -210,13 +210,13 @@ collision_mask = 3
 script = ExtResource( 5 )
 
 [node name="sprite" type="AnimatedSprite" parent="player"]
-frames = SubResource( 16 )
+frames = SubResource( 9 )
 animation = "mine"
 offset = Vector2( 0.5, -7 )
 
 [node name="shape" type="CollisionShape2D" parent="player"]
 visible = false
-shape = SubResource( 17 )
+shape = SubResource( 10 )
 
 [node name="eyelid" type="Sprite" parent="player"]
 visible = false
@@ -233,7 +233,7 @@ scale = Vector2( 1.01, 1.01 )
 texture = ExtResource( 6 )
 
 [node name="eyelids" type="AnimationPlayer" parent="player"]
-anims/eyelids = SubResource( 18 )
+anims/eyelids = SubResource( 11 )
 
 [node name="tween" type="Tween" parent="player"]
 playback_process_mode = 0
@@ -256,7 +256,7 @@ script = ExtResource( 11 )
 position = Vector2( 92, 92 )
 
 [node name="shape" type="CollisionShape2D" parent="wall_left"]
-shape = SubResource( 20 )
+shape = SubResource( 1 )
 
 [node name="gui" type="CanvasLayer" parent="."]
 
@@ -301,7 +301,7 @@ __meta__ = {
 
 [node name="fade" type="AnimationPlayer" parent="gui/level"]
 playback_speed = 0.3
-anims/fade = SubResource( 21 )
+anims/fade = SubResource( 12 )
 
 [node name="vbox" type="VBoxContainer" parent="gui/level"]
 margin_right = 352.0
@@ -369,7 +369,7 @@ margin_top = 2.0
 margin_right = 400.0
 margin_bottom = 37.0
 theme = ExtResource( 14 )
-text = "You finised this level!
+text = "You finished this level!
 Press <Space> to continue"
 align = 1
 
