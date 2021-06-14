@@ -47,18 +47,23 @@ func _physics_process(delta):
 	if global_position.distance_to(player.global_position) > DISPAWN_DISTANCE:
 		print("Zombie dispawned due to large distance")
 		queue_free()
-	velocity.x = 0
+	velocity = Vector2.ZERO
 	var dir = global_position.direction_to(player.global_position)
 	velocity.x += dir.x * speed
 	flip(dir.x < 0)
 	#velocity += get_floor_velocity()
 	#velocity.y += gravity * delta
+	if player.global_position.y > 120:
+		$sprite.play("idle")
+		velocity = Vector2.ZERO
 	velocity = move_and_slide(velocity, Vector2(0, -1))
-	
-	if not player.get_node("shape").disabled and \
-	$shape.shape.collide(transform, player.get_node("shape").shape, player.transform):
-		$audio.play()
-		player.die()
+
 
 func flip(state):
 	transform.x = Vector2(-1 if state else 1, 0)
+
+
+func _on_area_body_entered(body):
+	if body.is_in_group("player") and not player.get_node("shape").disabled:
+		$audio.play()
+		player.die()
