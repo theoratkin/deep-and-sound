@@ -110,7 +110,7 @@ tracks/1/keys = {
 [sub_resource type="Animation" id=12]
 resource_name = "fade"
 tracks/0/type = "value"
-tracks/0/path = NodePath("vbox/label:modulate")
+tracks/0/path = NodePath("label:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/imported = false
@@ -304,13 +304,11 @@ align = 1
 
 [node name="level" type="MarginContainer" parent="gui"]
 anchor_left = 0.5
-anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 0.5
-margin_left = -176.0
-margin_top = -20.0
-margin_right = 176.0
-margin_bottom = 20.0
+margin_left = -512.0
+margin_top = 60.0
+margin_right = 512.0
+margin_bottom = 16.0
 __meta__ = {
 "_edit_use_anchors_": false
 }
@@ -319,16 +317,10 @@ __meta__ = {
 playback_speed = 0.3
 anims/fade = SubResource( 12 )
 
-[node name="vbox" type="VBoxContainer" parent="gui/level"]
-margin_right = 352.0
-margin_bottom = 40.0
-alignment = 1
-
-[node name="label" type="Label" parent="gui/level/vbox"]
+[node name="label" type="Label" parent="gui/level"]
 modulate = Color( 1, 1, 1, 0 )
-margin_top = 12.0
-margin_right = 352.0
-margin_bottom = 28.0
+margin_right = 1024.0
+margin_bottom = 16.0
 theme = ExtResource( 14 )
 text = "Level 1"
 align = 1

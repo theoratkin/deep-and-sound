@@ -92,7 +92,7 @@ func _process(_delta):
 
 
 func start(first_start = false):
-	gui.get_node("level/vbox/label").text = "Level " + str(level_id + 1)
+	gui.get_node("level/label").text = "Level " + str(level_id + 1)
 	gui.get_node("level/fade").play("fade")
 	gui.get_node("title").visible = false
 	gui.get_node("restart").visible = false
