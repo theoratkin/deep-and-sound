@@ -103,7 +103,7 @@ func get_input():
 	if !is_on_floor():
 		if !right and !left:
 			sprite.play("jump")
-		blink(false)
+		#blink(false)
 	if right or left:
 		#blink(false)
 		if !is_on_floor() and not "jump" in sprite.animation:
