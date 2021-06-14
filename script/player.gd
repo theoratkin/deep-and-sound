@@ -28,6 +28,7 @@ const JUMP_BUFFER = 0.3
 var _jump_buffer = 0.0
 
 onready var mining = get_node("/root/world/mining")
+onready var train = get_node("/root/world/train")
 
 func _ready():
 	sprite = $sprite
@@ -37,6 +38,9 @@ func _ready():
 	startx = position.x
 	#set_active(false)
 
+
+func is_driving():
+	return draisine != null and train.speed > 0
 
 func set_active(state):
 	can_move = state

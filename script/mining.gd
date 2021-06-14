@@ -14,6 +14,7 @@ const PARTICLE_LIFETIME = {
 }
 
 
+onready var player = get_node("/root/world/player")
 onready var train = get_node("/root/world/train")
 onready var column = get_node("/root/world/column_tracker")
 onready var background = get_node("/root/world/background")
@@ -28,6 +29,8 @@ func _ready():
 
 
 func start():
+	if player.is_driving():
+		return false
 	if column.ore_pos != null:
 		ore_pos = column.ore_pos
 		return true

@@ -17,6 +17,9 @@ func update():
 
 
 func _process(_delta):
+	if player.is_driving():
+		background.highlight(previous_player_x, false)
+		return false
 	var pos = int(player.position.x / 8)
 	if pos != previous_player_x:
 		_on_new_position(previous_player_x, pos)
