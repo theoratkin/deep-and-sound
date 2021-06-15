@@ -132,6 +132,7 @@ stream = ExtResource( 19 )
 
 [node name="crystal" type="AudioStreamPlayer" parent="audio"]
 stream = ExtResource( 18 )
+volume_db = -6.0
 
 [node name="music" type="AudioStreamPlayer" parent="audio"]
 stream = ExtResource( 20 )
