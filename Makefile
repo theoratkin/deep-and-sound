@@ -1,6 +1,6 @@
 gd = godot --export
 builddir = build
-name = deep_and_sound 
+name = deep_and_sound
 version := $(file < VERSION)
 butler = butler push --userversion $(version)
 butler_target = theogen/deep-and-sound
