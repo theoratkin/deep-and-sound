@@ -1,7 +1,7 @@
 ![](./texture/media/banner.png)
 
 You are just a miner who tries to make a living. In a cave with zombies. And
-lots of treasures. Hints/Controls
+lots of treasures.
 
 ## Hints/Controls
 
