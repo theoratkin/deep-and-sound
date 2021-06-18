@@ -7,7 +7,7 @@ const LEVELS = [
 		ore_rarity = 10,
 		ores = 1,
 		carts = 1,
-		enemy_count = 5,
+		enemy_count = 0,
 		enemy_timer = 3,
 	},
 	{
