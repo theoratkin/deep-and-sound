@@ -18,7 +18,7 @@ onready var player = get_node("/root/world/player")
 onready var train = get_node("/root/world/train")
 onready var column = get_node("/root/world/column_tracker")
 onready var background = get_node("/root/world/background")
-onready var particle = get_node("/root/world/ore_particle")
+onready var particles = get_node("/root/world/ore_particles")
 
 
 var ore_pos
@@ -56,6 +56,11 @@ func _emit_paritcle(pos, type, collect):
 		get_node("/root/world/audio/coins").play()
 	else:
 		get_node("/root/world/audio/crystal").play()
+	var particle
+	for child in particles.get_children():
+		if not child.emitting:
+			particle = child
+			break;
 	particle.emitting = true
 	particle.position = _cell_to_world_pos(pos)
 	particle.color = ORE_COLORS[type]
