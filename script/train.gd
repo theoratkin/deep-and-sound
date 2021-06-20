@@ -2,7 +2,7 @@ extends Node2D
 
 
 const ACCELERATION_RATE = 15
-const DECELERATION_RATE = 7
+const DECELERATION_RATE = 8
 
 const CART_PX_LENGTH = 23
 const CART_POS_THRESHOLD = 10
